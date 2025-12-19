@@ -13,7 +13,7 @@ async function get(url) {
         }
     });
     if (!res.ok){
-        throw new Error(res.status);
+        return {"sigmadabahia":1};
     }
     return await res.json();
 }
@@ -39,6 +39,9 @@ async function show(user){
         
         let mx = 0;
         let maxLang = '';
+        if ("sigmadabahia" in projectLang){
+            continue;
+        }
         for (const key in projectLang){
             if (!(key in languages)){
                 languages[key] = 0;
@@ -99,4 +102,5 @@ btn.addEventListener('click', () =>{
 
 
 //console.log(projectNames, projectNames.length);
+
 
